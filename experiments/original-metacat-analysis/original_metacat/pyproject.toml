@@ -16,4 +16,12 @@ packages = ["original_metacat"]
 original_metacat = "."
 
 [tool.setuptools.package-data]
-original_metacat = ["Dockerfile", "adapter.ss", "archives.sha256", "swl-repl-load.patch", "README.md"]
+original_metacat = [
+    "Dockerfile",
+    "adapter.ss",
+    "batch.ss",
+    "headless_adapter.ss",
+    "archives.sha256",
+    "swl-repl-load.patch",
+    "README.md",
+]

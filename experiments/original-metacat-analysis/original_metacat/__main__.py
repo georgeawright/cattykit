@@ -17,9 +17,16 @@ HERE = Path(__file__).resolve().parent
 
 
 @contextmanager
-def _swl_session():
+def _scheme_session(headless: bool):
+    if headless:
+        command = ["scheme", "--script", str(HERE / "headless_adapter.ss")]
+    else:
+        command = [
+            "xvfb-run", "-a", "-e", "/dev/stderr",
+            "swl", "--repl-load", str(HERE / "adapter.ss"),
+        ]
     with TemporaryDirectory(prefix="metacat-") as temp_dir:
-        # SWL uses stdout for startup messages. Give the adapter a separate pipe.
+        # Keep adapter replies separate from runtime output.
         read_fd, write_fd = os.pipe()
         with os.fdopen(read_fd, encoding="utf-8") as responses:
             environment = dict(
@@ -31,15 +38,7 @@ def _swl_session():
             )
             try:
                 worker = subprocess.Popen(
-                    [
-                        "xvfb-run",
-                        "-a",
-                        "-e",
-                        "/dev/stderr",
-                        "swl",
-                        "--repl-load",
-                        str(HERE / "adapter.ss"),
-                    ],
+                    command,
                     cwd=HERE,
                     env=environment,
                     stdin=subprocess.PIPE,
@@ -54,7 +53,9 @@ def _swl_session():
                 try:
                     ready = _read_reply(responses, timeout=120)
                     if not ready.get("ready"):
-                        raise RuntimeError(ready.get("error") or "SWL did not start")
+                        raise RuntimeError(
+                            ready.get("error") or "Metacat runtime did not start"
+                        )
                     yield worker.stdin, responses
                 finally:
                     with suppress(BrokenPipeError):
@@ -70,11 +71,14 @@ def _send_request(requests, responses, request: str, timeout: int | None = None)
     """Send a prepared Scheme request and return the adapter's reply."""
     requests.write(request + "\n")
     requests.flush()
-    return _read_reply(responses, timeout=timeout)
+    reply = _read_reply(responses, timeout=timeout)
+    if reply.keys() == {"error"}:
+        raise RuntimeError(reply["error"])
+    return reply
 
 
-def serve(timeout: int | None) -> None:
-    with _swl_session() as (requests, responses):
+def serve(timeout: int | None, headless: bool) -> None:
+    with _scheme_session(headless) as (requests, responses):
         print(json.dumps({"ready": True}), flush=True)
         for line in sys.stdin:
             request = json.loads(line)
@@ -93,6 +97,12 @@ def main() -> None:
     )
     parser.add_argument("--codelet-limit", type=int, default=_DEFAULT_CODELET_LIMIT)
     parser.add_argument("--timeout", type=int, help="Worker timeout in seconds")
+    parser.add_argument(
+        "--headless",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Run Chez Scheme without SWL or Xvfb (default)",
+    )
     args = parser.parse_args()
     if not args.worker and None in (
         args.initial,
@@ -108,14 +118,14 @@ def main() -> None:
         if args.timeout is not None and args.timeout < 1:
             raise ValueError("timeout must be positive")
         if args.worker:
-            serve(args.timeout)
+            serve(args.timeout, args.headless)
             return
         request = _trial_request(
             (args.initial, args.modified, args.target),
             args.random_seed,
             args.codelet_limit,
         )
-        with _swl_session() as (requests, responses):
+        with _scheme_session(args.headless) as (requests, responses):
             reply = _send_request(requests, responses, request, args.timeout)
         result = _trial_result(reply)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:

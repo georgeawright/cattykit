@@ -64,23 +64,32 @@ def _trial_result(reply: dict) -> _RunResult:
 
 
 class Metacat:
-    """Run successive trials through one container and SWL worker."""
+    """Run successive trials through one container and Scheme worker."""
 
     def __init__(
-        self, codelet_limit: int | None = None, timeout: int | None = None
+        self,
+        codelet_limit: int | None = None,
+        timeout: int | None = None,
+        *,
+        headless: bool = True,
     ) -> None:
         self.codelet_limit = (
             _DEFAULT_CODELET_LIMIT if codelet_limit is None else codelet_limit
         )
         self.timeout = timeout
+        self.headless = headless
         self._container = None
 
     @classmethod
     def start(
-        cls, codelet_limit: int | None = None, timeout: int | None = None
+        cls,
+        codelet_limit: int | None = None,
+        timeout: int | None = None,
+        *,
+        headless: bool = True,
     ) -> Self:
         """Build the image, start the worker, and return a running client."""
-        metacat = cls(codelet_limit=codelet_limit, timeout=timeout)
+        metacat = cls(codelet_limit=codelet_limit, timeout=timeout, headless=headless)
         metacat._start()
         return metacat
 
@@ -114,6 +123,8 @@ class Metacat:
         ]
         if self.timeout is not None:
             command.extend(["--timeout", str(self.timeout)])
+        if not self.headless:
+            command.append("--no-headless")
         self._container = subprocess.Popen(
             command,
             stdin=subprocess.PIPE,

@@ -29,7 +29,7 @@ COPY --from=build /build/build-packages.txt /opt/metacat-batch/build-packages.tx
 COPY --from=build /build/ChezScheme/LICENSE /opt/metacat-batch/licenses/ChezScheme.txt
 COPY --from=build /build/swl1.3/Notice /opt/metacat-batch/licenses/SWL.txt
 WORKDIR /opt/metacat-batch
-COPY *.py adapter.ss ./original_metacat/
+COPY *.py adapter.ss batch.ss headless_adapter.ss ./original_metacat/
 RUN dpkg-query -W > runtime-packages.txt \
     && mkdir /results \
     && mkdir -m 1777 /tmp/.X11-unix \

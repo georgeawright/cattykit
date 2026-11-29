@@ -41,10 +41,12 @@ HOST MACHINE
     |  |  JSON-wrapped Scheme request down / raw JSON reply up
 ----|--|-----------------------------------------------------------
     v  |  DOCKER CONTAINER
-  __main__.py --worker (SWL process and pipes)
+  __main__.py --worker (Scheme process and pipes)
     |  ^
     v  |  Scheme request down / JSON reply up through a separate pipe
-  SWL REPL (adapter.ss), running under Xvfb
+  adapter.ss (SWL under Xvfb) or headless_adapter.ss (plain Chez Scheme)
+    |  ^
+    v  |  Shared trial loop and JSON reporting (batch.ss)
     |  ^
     v  |  Reset and run down / final state and Temporal Trace up
   Original Metacat (Scheme)
@@ -67,4 +69,32 @@ from original_metacat import Metacat
 
 with Metacat.start() as metacat:
     result = metacat.run_once("abc -> abd ==> ijk -> ?", 1)
+```
+
+### Headless mode
+
+Metacat runs with plain Chez Scheme by default. The adapter loads the original
+model files and handles the model's window notifications without starting SWL
+or Xvfb. Pass `headless=False` to use SWL. Both modes use the same trial reset,
+stopping rules, and measurements.
+
+To compare the modes, run the same problem and seed in each.
+
+```python
+from original_metacat import Metacat
+
+problem = "abc -> abd ==> ijk -> ?"
+with Metacat.start(headless=False) as metacat:
+    swl_result = metacat.run_once(problem, 1)
+with Metacat.start() as metacat:
+    headless_result = metacat.run_once(problem, 1)
+
+assert headless_result == swl_result
+```
+
+To use SWL for a single trial through the Docker command line, pass
+`--no-headless`.
+
+```sh
+docker run --rm --platform linux/amd64 original-metacat:1.2 --no-headless abc abd ijk 1
 ```

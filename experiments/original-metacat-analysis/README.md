@@ -33,7 +33,7 @@ docker run --rm --platform linux/amd64 original-metacat:1.2 abc abd ijk 1
 ```
 
 The entry point uses the [`original_metacat` package](original_metacat) to
-prepare the trial and send it to SWL. Each trial stops at the
+prepare the trial and send it to Chez Scheme. Each trial stops at the
 first answer, when Metacat gives up, or after 100,000 codelets. Chez Scheme 9.5.4
 accepts integer RNG seeds from `1` through `4294967295`.
 
@@ -48,7 +48,7 @@ uv run 00_run_metacat_with_copycat_inputs.py
 ```
 
 The script calls `Metacat.start()` once to build the Docker image and start a
-container with one SWL worker. It calls `run_once` for each pending trial and
+container with one headless Scheme worker. It calls `run_once` for each pending trial and
 automatically closes the worker when the batch ends or is interrupted. The script reads
 all 29 Copycat problems from [original-copycat-problems.json](../../datasets/original-metacat-analysis/original-copycat-problems.json)
 and passes each problem string directly to `Metacat.run_once`.
@@ -87,11 +87,11 @@ to override the codelet limit or set a wall-clock timeout in seconds.
 
 ## How the worker runs
 
-The image generates a configured loader outside the unpacked Metacat source.
-The [SWL patch](original_metacat/swl-repl-load.patch) adds a command-line option
-that loads the adapter in the SWL REPL thread. The runner starts SWL under
-`xvfb-run -a`.
-The adapter calls `setup` once per worker. For each request it clears
+The worker uses plain Chez Scheme by default. Pass `--no-headless` to the
+Docker command or `headless=False` to `Metacat.start()` to use the SWL adapter
+under Xvfb.
+
+For each request the adapter clears
 Episodic Memory, resets the problem and seed, and uses a temporary
 `reset-handler` to return from a normal Metacat stop.
 It reads the first answer and its temperature from the Temporal Trace and
