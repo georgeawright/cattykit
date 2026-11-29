@@ -34,7 +34,7 @@ docker run --rm --platform linux/amd64 original-metacat:1.2 abc abd ijk 1
 
 The entry point uses the [`original_metacat` package](original_metacat) to
 prepare the trial and send it to Chez Scheme. Each trial stops at the
-first answer, when Metacat gives up, or after 100,000 codelets. Chez Scheme 9.5.4
+first answer, when Metacat gives up, or after 200,000 codelets. Chez Scheme 9.5.4
 accepts integer RNG seeds from `1` through `4294967295`.
 
 ### Bulk experiment
@@ -52,7 +52,7 @@ container with one headless Scheme worker. It calls `run_once` for each pending 
 automatically closes the worker when the batch ends or is interrupted. The script reads
 all 29 Copycat problems from [original-copycat-problems.json](../../datasets/original-metacat-analysis/original-copycat-problems.json)
 and passes each problem string directly to `Metacat.run_once`.
-It uses seeds **1 through 10** and a limit of **100,000 codelets per trial**,
+It uses seeds **1 through 10** and a limit of **200,000 codelets per trial**,
 both set in the script, for a total of 290 trials. It writes
 `datasets/original-metacat-analysis/original_metacat_raw_results.csv`.
 It uses the columns from the [Copycat raw results CSV](../../datasets/copycat-replication/replication/reproduction_raw_results.csv)

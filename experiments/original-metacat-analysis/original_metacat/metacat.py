@@ -12,7 +12,7 @@ from uuid import uuid4
 
 IMAGE = "original-metacat:1.2"
 BUILD_CONTEXT = Path(__file__).resolve().parent
-_DEFAULT_CODELET_LIMIT = 100_000
+_DEFAULT_CODELET_LIMIT = 200_000
 _MAX_SEED = 2**32 - 1
 
 

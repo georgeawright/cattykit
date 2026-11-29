@@ -13,7 +13,7 @@ DATASETS = Path(__file__).resolve().parents[2] / "datasets/original-metacat-anal
 PROBLEMS_PATH = DATASETS / "original-copycat-problems.json"
 RESULTS_PATH = DATASETS / "original_metacat_raw_results.csv"
 SEEDS = range(1, 2)
-CODELET_LIMIT = 100_000
+CODELET_LIMIT = 200_000
 RESULT_COLUMNS = [
     "problem",
     "random_seed",
