@@ -14,7 +14,7 @@ transformed to *abd*, what is *ijk* transformed to?” (Mitchell 1993).
 The primary target for replication is the experimental evaluation
 reported in Chapters 4 and 5 of Mitchell (Mitchell 1993), comprising
 1,000 runs on each of a fixed benchmark of five target problems and 24
-variants problems. The overall architecture of Copycat and a summary of
+variant problems. The overall architecture of Copycat and a summary of
 these experiments is also described by Mitchell and Hofstadter
 (Hofstadter and Mitchell 1995).
 
@@ -651,7 +651,7 @@ Creative Analogies*. Basic Books.
 
 Linhares, Alexandre. 2014. “The Emergence of Choice: Decision-Making and
 Strategic Thinking Through Analogies.” *Information Sciences* 259:
-36–56.
+36–56. <https://doi.org/10.1016/j.ins.2013.08.006>.
 
 </div>
 
@@ -667,6 +667,7 @@ Sequence Perception.” PhD thesis, Indiana University.
 Marshall, James B. 1999. “Metacat: A Self-Watching Cognitive
 Architecture for Analogy-Making and High-Level Perception.” PhD thesis,
 Indiana University.
+<https://science.slc.edu/jmarshall/metacat/dissertation.pdf>.
 
 </div>
 
@@ -681,6 +682,7 @@ Model*. The MIT Press.
 
 Nichols, Eric Paul. 2012. “Musicat: A Computer Model of Musical
 Listening and Analogy-Making.” PhD thesis, Indiana University.
+<https://ericpnichols.com/musicat/>.
 
 </div>
 
@@ -690,6 +692,7 @@ Wang, Pei, and Kristinn R. Thórisson. 2025. “Concept-Centered Knowledge
 Representation: A ‘Middle-Out’ Approach Fusing the Symbolic-Subsymbolic
 Divide.” In *Situated Self-Guided Learning*, edited by Paul Robertson
 and Olivier Georgeon. Springer Nature Switzerland.
+<https://doi.org/10.1007/978-3-031-96325-4_2>.
 
 </div>
 
@@ -698,6 +701,7 @@ and Olivier Georgeon. Springer Nature Switzerland.
 Wright, George Alexander. 2026. “A Treasure Map to Metacognition.” In
 *Artificial General Intelligence*, edited by Matthew Iklé, Anton
 Kolonin, and Michael Bennett. Springer Nature Switzerland.
+<https://doi.org/10.1007/978-3-032-00800-8_29>.
 
 </div>
 
