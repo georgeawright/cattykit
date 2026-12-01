@@ -26,7 +26,7 @@ format:
 # Introduction
 
 This paper describes a replication study of Copycat, a computer model of analogy-making that solves string analogies of the form "if _abc_ is transformed to _abd_, what is _ijk_ transformed to?" [@Mitchell1993].
-The primary target for replication is the experimental evaluation reported in Chapters 4 and 5 of Mitchell [@Mitchell1993], comprising 1,000 runs on each of a fixed benchmark of five target problems and 24 variants problems.
+The primary target for replication is the experimental evaluation reported in Chapters 4 and 5 of Mitchell [@Mitchell1993], comprising 1,000 runs on each of a fixed benchmark of five target problems and 24 variant problems. The overall architecture of Copycat and a summary of these experiments is also described by Mitchell and Hofstadter [@HofstadterMitchell1995].
 
 Copycat is based on research by Douglas Hofstadter and the Fluid Analogies Research Group (FARG) into the flexible use of concepts by humans when they perceive and think about the world [@Hofstadter1995]. Copycat and related models represent an approach to artificial intelligence at the intersection of symbolic and statistical approaches and fit into a _middle-out_ approach to AI advocated for by Wang and Thórisson [@WangThorisson2025].
 

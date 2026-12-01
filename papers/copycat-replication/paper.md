@@ -14,7 +14,9 @@ transformed to *abd*, what is *ijk* transformed to?” (Mitchell 1993).
 The primary target for replication is the experimental evaluation
 reported in Chapters 4 and 5 of Mitchell (Mitchell 1993), comprising
 1,000 runs on each of a fixed benchmark of five target problems and 24
-variants problems.
+variants problems. The overall architecture of Copycat and a summary of
+these experiments is also described by Mitchell and Hofstadter
+(Hofstadter and Mitchell 1995).
 
 Copycat is based on research by Douglas Hofstadter and the Fluid
 Analogies Research Group (FARG) into the flexible use of concepts by
@@ -633,6 +635,15 @@ Hofstadter, Douglas, and the Fluid Analogies Research Group. 1995.
 Hofstadter, Douglas, and Gary McGraw. 1995. “Letter Spirit: Esthetic
 Perception and Creative Play in the Rich Microcosm of the Roman
 Alphabet.” In *Fluid Concepts and Creative Analogies*. Basic Books.
+
+</div>
+
+<div id="ref-HofstadterMitchell1995" class="csl-entry">
+
+Hofstadter, Douglas, and Melanie Mitchell. 1995. “The Copycat Project: A
+Model of Mental Fluidity and Analogy-Making.” In *Fluid Concepts and
+Creative Analogies*. Basic Books.
+<https://melaniemitchell.me/PapersContent/HofstadterMitchellCopycat1995.pdf>.
 
 </div>
 
