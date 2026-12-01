@@ -24,6 +24,14 @@ cd models/copycat
 uv run python -m pytest tests/replication --basic
 ```
 
+## Additional outputs
+
+Additional outputs contain the results of more detailed analysis:
+
+- `coderack-removal` contains the results from comparing the re-implementation which uses a bug-fix for the removal of codelets from a full coderack with a version that matches the original implementation more closely.
+- `quantization` contains the results from comparing the more faithful version of the model which uses 2 decimal place numbers with one that uses full precision floating-point numbers for temperature and other structure attributes
+- `snags` contains the results from regression analysis on snag counts and codelets run.
+
 ## Data format
 
 Each problem has a stable string `id`, mirroring Mitchell's grouping of
