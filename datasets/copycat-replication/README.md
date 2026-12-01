@@ -17,13 +17,11 @@ The replication scripts save their outputs in `replication/`.
 - `replication_tv_monte_carlo_baseline.csv` contains simulated reference ranges
   for the answer-distribution comparisons.
 
-To run the basic replication test against a dataset at a custom path, set
-`COPYCAT_GOLD_DATA_PATH`.
+The basic replication test reads the bundled original dataset.
 
 ```sh
 cd models/copycat
-COPYCAT_GOLD_DATA_PATH=/path/to/original_copycat_results.json \
-  uv run python -m pytest tests/replication --basic
+uv run python -m pytest tests/replication --basic
 ```
 
 ## Data format

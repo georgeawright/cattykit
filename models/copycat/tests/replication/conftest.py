@@ -1,12 +1,11 @@
 import json
-import os
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_DATASET_PATH = (
+DATASET_PATH = (
     REPOSITORY_ROOT
     / "datasets/copycat-replication/original/original_copycat_results.json"
 )
@@ -20,10 +19,9 @@ def pytest_configure(config):
 @pytest.fixture
 def gold_behaviour(request) -> dict[str, pd.DataFrame]:
     """Return the published behaviour for every problem in the selected run."""
-    dataset_path = Path(os.environ.get("COPYCAT_GOLD_DATA_PATH", DEFAULT_DATASET_PATH))
-    if not dataset_path.is_file():
-        pytest.skip(f"Copycat reference data was not found at {dataset_path}.")
-    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    if not DATASET_PATH.is_file():
+        pytest.skip(f"Copycat reference data was not found at {DATASET_PATH}.")
+    dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
     full_run = request.config.getoption("--full")
     cases = (
         dataset["results"]
