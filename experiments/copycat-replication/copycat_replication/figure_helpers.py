@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import LogFormatterMathtext, LogLocator
 
-from .paths import FIGURES, TEMPLATE_PATH
+from .paths import FIGURES, GOLD_PATH
 
 PUBLICATION_FONT = "DejaVu Serif"
 SOLUTION_LABEL_FONT = "DejaVu Sans Mono"
@@ -229,11 +229,11 @@ def _save_problem_snag_count_figure(
 
 
 def save_problem_5_xyd_scatter(raw_results_path: Path) -> None:
-    """Plot codelets against snags for the ``xyd`` runs of template problem 5."""
+    """Plot codelets against snags for the ``xyd`` runs of problem 5."""
     raw_results = pd.read_csv(raw_results_path)
-    template = json.loads(TEMPLATE_PATH.read_text(encoding="utf-8"))
+    original = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
     problem = next(
-        case["problem"] for case in template["results"] if str(case["id"]) == "5"
+        case["problem"] for case in original["results"] if str(case["id"]) == "5"
     )
     runs = raw_results.loc[
         (raw_results["problem"] == problem) & (raw_results["answer"] == "xyd")
@@ -279,11 +279,11 @@ def save_basic_problem_figures(
         missing = ", ".join(sorted(missing_columns))
         raise ValueError(f"Raw results CSV is missing required columns: {missing}.")
 
-    template = json.loads(TEMPLATE_PATH.read_text(encoding="utf-8"))
+    original = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
     basic_runs_by_problem: list[tuple[str, str, list[dict[str, Any]]]] = []
     all_runs_by_problem: list[tuple[str, str, list[dict[str, Any]]]] = []
-    basic_problems = set(template["basic_problems"])
-    for case in template["results"]:
+    basic_problems = set(original["basic_problems"])
+    for case in original["results"]:
         problem = case["problem"]
         problem_results = raw_results.loc[raw_results["problem"] == problem]
         if problem_results.empty:

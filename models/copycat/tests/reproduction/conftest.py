@@ -22,10 +22,7 @@ def gold_behaviour(request) -> dict[str, pd.DataFrame]:
     """Return the published behaviour for every problem in the selected run."""
     dataset_path = Path(os.environ.get("COPYCAT_GOLD_DATA_PATH", DEFAULT_DATASET_PATH))
     if not dataset_path.is_file():
-        pytest.skip(
-            "Copycat gold data is not available. Recreate it from "
-            "datasets/copycat-replication/original/original_copycat_results.template.json."
-        )
+        pytest.skip(f"Copycat reference data was not found at {dataset_path}.")
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     full_run = request.config.getoption("--full")
     cases = (

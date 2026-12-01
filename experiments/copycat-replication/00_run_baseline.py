@@ -7,10 +7,7 @@ import json
 
 from cattykit.experiments import run_experiment, summarize_runs
 from copycat_replication.experiment_helpers import result_case
-from copycat_replication.paths import (
-    REPLICATION_DATASETS,
-    TEMPLATE_PATH,
-)
+from copycat_replication.paths import GOLD_PATH, REPLICATION_DATASETS
 
 RAW_RESULTS_PATH = REPLICATION_DATASETS / "reproduction_raw_results.csv"
 RESULTS_PATH = REPLICATION_DATASETS / "reproduction_copycat_results.json"
@@ -21,8 +18,8 @@ def main(iterations: int = 1000) -> None:
     if iterations < 1:
         raise ValueError("iterations must be at least 1")
     REPLICATION_DATASETS.mkdir(parents=True, exist_ok=True)
-    template = json.loads(TEMPLATE_PATH.read_text(encoding="utf-8"))
-    cases_by_problem = {case["problem"]: case for case in template["results"]}
+    original = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
+    cases_by_problem = {case["problem"]: case for case in original["results"]}
     result = run_experiment(
         "copycat",
         list(cases_by_problem),
@@ -48,9 +45,9 @@ def main(iterations: int = 1000) -> None:
     RESULTS_PATH.write_text(
         json.dumps(
             {
-                "schema_version": template["schema_version"],
+                "schema_version": original["schema_version"],
                 "data_source": "Cattykit Copycat experiment runs",
-                "basic_problems": template["basic_problems"],
+                "basic_problems": original["basic_problems"],
                 "results": observed_cases,
             },
             indent=2,
