@@ -1,6 +1,6 @@
 [project]
 name = "copycat-replication"
-version = "0.1.0"
+version = "0.1.1"
 description = "Replication experiments for the Copycat model"
 requires-python = ">=3.13"
 dependencies = [

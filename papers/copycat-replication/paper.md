@@ -723,13 +723,13 @@ Kolonin, and Michael Bennett. Springer Nature Switzerland.
 
 [^10]: The experiment scripts, locked software environment, raw results,
     and generated summaries are provided at
-    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.0/experiments/copycat-replication>
+    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/experiments/copycat-replication>
     and
-    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.0/datasets/copycat-replication>.
+    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/datasets/copycat-replication>.
 
 [^11]: A full comparison of behaviour with the fixed vs faithful
     coderack removal method can be found here:
-    <https://github.com/georgeawright/cattykit/blob/main/papers/copycat-replication/tables/coderack-removal-method-comparison.md>.
+    <https://github.com/georgeawright/cattykit/blob/copycat-replication-v0.1.1/papers/copycat-replication/tables/coderack-removal-method-comparison.md>.
 
 [^12]: Seven *snaggable* problems only saw snags in 1% or fewer runs so
     cannot be used to reliably predict the degree of association between

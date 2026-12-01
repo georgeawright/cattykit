@@ -33,7 +33,7 @@ extension of Copycat and related architectures.
 @misc{wright2026copycat-replication,
   author = {George Alexander Wright},
   title = {[Re] Copycat: a Replication of the Classic Model of Analogy-Making},
-  url = {https://github.com/georgeawright/cattykit/tree/main/papers/copycat-replication},
+  url = {https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/papers/copycat-replication},
   year = {2026},
 }
 ```
