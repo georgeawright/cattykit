@@ -2,10 +2,6 @@
 George Alexander Wright
 2026-11-24
 
-\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
-
-\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
-
 # Introduction
 
 This paper describes a replication study of Copycat, a computer model of
