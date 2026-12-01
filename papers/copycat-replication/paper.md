@@ -1,6 +1,6 @@
 # \[Re\] Copycat: a Replication of the Classic Model of Analogy-Making
 George Alexander Wright
-2026-11-24
+2026-12-01
 
 # Introduction
 
