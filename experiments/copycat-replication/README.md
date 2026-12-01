@@ -1,9 +1,9 @@
-# Reproduction Experiments for Copycat
+# Replication Experiments for Copycat
 
-This directory contains scripts for running experiments and generating tables and figures
-as part of a reproduction study of the model Copycat. The scripts go hand in had with data
-stored in [datasets/copycat-replication](../../datasets/copycat-replication/) and output
-artefacts in [papers/copycat-replication](../../papers/copycat-replication/).
+This directory contains scripts for replicating the Copycat experiments and generating tables
+and figures. The scripts read and write data in
+[datasets/copycat-replication](../../datasets/copycat-replication/) and save tables and figures
+in [papers/copycat-replication](../../papers/copycat-replication/).
 
 The experiments pin Cattykit 0.1.4 from PyPI and the Copycat 0.1.2 wheel
 from its GitHub release. The lockfile records the complete dependency resolution;

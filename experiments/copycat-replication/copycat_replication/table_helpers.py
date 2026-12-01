@@ -1,4 +1,4 @@
-"""Copycat-reproduction comparison logic."""
+"""Copycat-replication comparison logic."""
 
 from __future__ import annotations
 

@@ -3,7 +3,7 @@
 For each source problem, the published answer frequencies define a plug-in
 multinomial distribution. The analysis simulates two independent samples of
 the published run count and compares their answer frequencies, matching the
-two-sample published-versus-reproduction comparison. It records the resulting
+two-sample published-versus-replication comparison. It records the resulting
 total-variation-distance reference distribution.
 """
 
@@ -39,9 +39,9 @@ class Study:
 
 STUDIES = (
     Study(
-        "standard reproduction",
-        REPLICATION_DATASETS / "reproduction_comparison.csv",
-        REPLICATION_DATASETS / "reproduction_tv_monte_carlo_baseline.csv",
+        "standard replication",
+        REPLICATION_DATASETS / "replication_comparison.csv",
+        REPLICATION_DATASETS / "replication_tv_monte_carlo_baseline.csv",
     ),
     Study(
         "faithful original coderack removal",
@@ -90,7 +90,7 @@ def _simulated_tv_distances(
 
 
 def _comparison_distances(path: Path) -> pd.DataFrame:
-    """Load one observed answer TV distance for every reproduced problem."""
+    """Load one observed answer TV distance for every replicated problem."""
     if not path.is_file():
         raise FileNotFoundError(f"Required comparison CSV is missing: {path}")
     comparison = pd.read_csv(path)

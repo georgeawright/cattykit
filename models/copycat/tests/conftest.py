@@ -1,12 +1,12 @@
 def pytest_addoption(parser):
-    group = parser.getgroup("copycat reproduction")
+    group = parser.getgroup("copycat replication")
     group.addoption(
         "--basic",
         action="store_true",
-        help="run the selected small Copycat reproduction sample (the default)",
+        help="run the selected small Copycat replication sample (the default)",
     )
     group.addoption(
         "--full",
         action="store_true",
-        help="run every Copycat reproduction problem",
+        help="run every Copycat replication problem",
     )

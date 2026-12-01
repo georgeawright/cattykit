@@ -1,4 +1,4 @@
-"""Figure helpers for the Copycat reproduction."""
+"""Figure helpers for the Copycat replication."""
 
 from __future__ import annotations
 

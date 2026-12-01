@@ -1,25 +1,29 @@
-# Copycat reproduction data
+# Copycat replication data
 
 This directory contains data relating to the replication of Mitchell's (1993) experiments on the Copycat architecture with 29 analogy problems.
 
 `original/original_copycat_results.json` contains the reference-data taken from Mitchell, M. (1993). *Analogy-Making as Perception: A Computer Model*. MIT Press. [https://doi.org/10.5555/152203](https://doi.org/10.5555/152203)
 
-## Generated reproduction outputs
+## Generated replication outputs
 
-The replication script writes complete per-problem outputs in `replication/`:
+The replication scripts save their outputs in `replication/`.
 
-- `reproduction_copycat_results.json` contains the summarized reproduction
+- `replication_copycat_results.json` contains the summarized replication
   results.
-- `reproduction_raw_results.csv` contains every run and its seed, answer,
+- `replication_raw_results.csv` contains every run and its seed, answer,
   temperature, and codelets-run count.
-- `reproduction_comparison.csv` contains all 29 per-problem comparison
+- `replication_comparison.csv` contains all 29 per-problem comparison
   statistics.
-For example:
+- `replication_tv_monte_carlo_baseline.csv` contains simulated reference ranges
+  for the answer-distribution comparisons.
+
+To run the basic replication test against a dataset at a custom path, set
+`COPYCAT_GOLD_DATA_PATH`.
 
 ```sh
 cd models/copycat
 COPYCAT_GOLD_DATA_PATH=/path/to/original_copycat_results.json \
-  uv run python -m pytest tests/reproduction --basic
+  uv run python -m pytest tests/replication --basic
 ```
 
 ## Data format

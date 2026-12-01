@@ -81,7 +81,7 @@ def run_method(name: str, method: RemovalMethod, iterations: int) -> None:
         )
         for case in original["results"]
     ]
-    reproduction: dict[str, Any] = {
+    replication: dict[str, Any] = {
         "schema_version": original["schema_version"],
         "data_source": "Cattykit Copycat experiment runs",
         "basic_problems": original["basic_problems"],
@@ -93,7 +93,7 @@ def run_method(name: str, method: RemovalMethod, iterations: int) -> None:
         index=False,
     )
     (CODERACK_REMOVAL_DATASETS / f"coderack_removal_{name}_results.json").write_text(
-        json.dumps(reproduction, indent=2) + "\n", encoding="utf-8"
+        json.dumps(replication, indent=2) + "\n", encoding="utf-8"
     )
 
 

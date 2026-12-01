@@ -1,4 +1,4 @@
-"""Filesystem locations used by every Copycat reproduction stage."""
+"""Filesystem locations used by every Copycat replication stage."""
 
 from pathlib import Path
 

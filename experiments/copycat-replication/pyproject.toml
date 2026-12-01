@@ -1,7 +1,7 @@
 [project]
 name = "copycat-replication"
 version = "0.1.0"
-description = "Reproduction experiments for the Copycat model"
+description = "Replication experiments for the Copycat model"
 requires-python = ">=3.13"
 dependencies = [
     "cattykit==0.1.4",

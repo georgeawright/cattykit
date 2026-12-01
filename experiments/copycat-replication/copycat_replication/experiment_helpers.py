@@ -1,4 +1,4 @@
-"""Shared helpers for the Copycat reproduction pipeline."""
+"""Shared helpers for the Copycat replication pipeline."""
 
 from __future__ import annotations
 

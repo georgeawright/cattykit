@@ -4,7 +4,7 @@ test:
 	uv run python -m pytest packages/cattykit/tests
 	uv run python -m pytest packages/cattycam/tests
 	uv run python -m pytest models/copycat/tests/unit
-	uv run python -m pytest models/copycat/tests/reproduction --basic
+	uv run python -m pytest models/copycat/tests/replication --basic
 
 lint:
 	uv run ruff check .

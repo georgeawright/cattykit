@@ -9,8 +9,8 @@ from cattykit.experiments import run_experiment, summarize_runs
 from copycat_replication.experiment_helpers import result_case
 from copycat_replication.paths import GOLD_PATH, REPLICATION_DATASETS
 
-RAW_RESULTS_PATH = REPLICATION_DATASETS / "reproduction_raw_results.csv"
-RESULTS_PATH = REPLICATION_DATASETS / "reproduction_copycat_results.json"
+RAW_RESULTS_PATH = REPLICATION_DATASETS / "replication_raw_results.csv"
+RESULTS_PATH = REPLICATION_DATASETS / "replication_copycat_results.json"
 
 
 def main(iterations: int = 1000) -> None:

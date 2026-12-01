@@ -9,7 +9,7 @@ from copycat_replication.figure_helpers import (
 )
 from copycat_replication.paths import FIGURES, REPLICATION_DATASETS
 
-RAW_RESULTS_PATH = REPLICATION_DATASETS / "reproduction_raw_results.csv"
+RAW_RESULTS_PATH = REPLICATION_DATASETS / "replication_raw_results.csv"
 
 
 def main() -> None:

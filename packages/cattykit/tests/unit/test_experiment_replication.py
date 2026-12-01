@@ -2,10 +2,10 @@ import importlib
 
 import pandas as pd
 import pytest
-from cattykit.experiments import ExperimentResult, run_reproduction
+from cattykit.experiments import ExperimentResult, run_replication
 
 
-def test_run_reproduction_compares_standard_summary_rows(monkeypatch, tmp_path):
+def test_run_replication_compares_standard_summary_rows(monkeypatch, tmp_path):
     observed = pd.DataFrame(
         [
             {
@@ -37,7 +37,7 @@ def test_run_reproduction_compares_standard_summary_rows(monkeypatch, tmp_path):
             },
         ]
     )
-    module = importlib.import_module("cattykit.experiments.reproduction")
+    module = importlib.import_module("cattykit.experiments.replication")
     monkeypatch.setattr(
         module,
         "run_experiment",
@@ -73,7 +73,7 @@ def test_run_reproduction_compares_standard_summary_rows(monkeypatch, tmp_path):
     }
 
     output_path = tmp_path / "comparison.csv"
-    comparison, summary = run_reproduction("model", gold, 5, output_path)
+    comparison, summary = run_replication("model", gold, 5, output_path)
 
     assert comparison["solution"].tolist() == ["Total", "abd", "abe"]
     assert comparison.loc[2, "observed_frequency"] == 0
