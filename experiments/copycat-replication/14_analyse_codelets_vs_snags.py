@@ -14,7 +14,7 @@ import pandas as pd
 
 from copycat_replication.paths import REPLICATION_DATASETS, SNAGS_DATASETS
 
-RAW_RESULTS_PATH = REPLICATION_DATASETS / "reproduction_raw_results.csv"
+RAW_RESULTS_PATH = REPLICATION_DATASETS / "replication_raw_results.csv"
 OUTPUT_PATH = SNAGS_DATASETS / "codelets_snags_correlations.csv"
 REGRESSION_OUTPUT_PATH = SNAGS_DATASETS / "codelets_per_snag_regressions.csv"
 MINIMUM_EXAMPLES = 100

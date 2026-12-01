@@ -12,10 +12,7 @@ from typing import Any
 from cattykit.experiments import run_experiment, summarize_runs
 from copycat.coderack import Coderack
 from copycat_replication.experiment_helpers import result_case
-from copycat_replication.paths import (
-    CODERACK_REMOVAL_DATASETS,
-    TEMPLATE_PATH,
-)
+from copycat_replication.paths import CODERACK_REMOVAL_DATASETS, GOLD_PATH
 
 RemovalMethod = Callable[[Coderack, int, float], None]
 
@@ -63,11 +60,11 @@ def patched_removal(method: RemovalMethod) -> Iterator[None]:
 
 def run_method(name: str, method: RemovalMethod, iterations: int) -> None:
     """Run one alternative and save its raw CSV and summary JSON."""
-    template = json.loads(TEMPLATE_PATH.read_text(encoding="utf-8"))
+    original = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
     with patched_removal(method):
         result = run_experiment(
             "copycat",
-            [case["problem"] for case in template["results"]],
+            [case["problem"] for case in original["results"]],
             iterations,
             verbose=False,
             record_attributes=["snag_count"],
@@ -82,12 +79,12 @@ def run_method(name: str, method: RemovalMethod, iterations: int) -> None:
             result.summary.loc[result.summary["problem"] == case["problem"]],
             case["id"],
         )
-        for case in template["results"]
+        for case in original["results"]
     ]
-    reproduction: dict[str, Any] = {
-        "schema_version": template["schema_version"],
+    replication: dict[str, Any] = {
+        "schema_version": original["schema_version"],
         "data_source": "Cattykit Copycat experiment runs",
-        "basic_problems": template["basic_problems"],
+        "basic_problems": original["basic_problems"],
         "results": cases,
     }
     raw_runs = result.raw_runs.assign(method=name)
@@ -96,7 +93,7 @@ def run_method(name: str, method: RemovalMethod, iterations: int) -> None:
         index=False,
     )
     (CODERACK_REMOVAL_DATASETS / f"coderack_removal_{name}_results.json").write_text(
-        json.dumps(reproduction, indent=2) + "\n", encoding="utf-8"
+        json.dumps(replication, indent=2) + "\n", encoding="utf-8"
     )
 
 

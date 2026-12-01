@@ -14,7 +14,7 @@ This repository hosts the software packages, computer models, experiment scripts
 
 This project is in a state of active development and its APIs may change.
 
-Currently, work is focused on a faithful reproduction of Copycat, a model of analogy making on string problems. The version of Copycat in this repository runs end-to-end, but some discrepancies remain between the distribution of solutions that it produces and the distribution reported in Mitchell 1993.
+Currently, work is focused on a faithful re-implementation of Copycat, a model of analogy making on string problems. The version of Copycat in this repository runs end-to-end, but some discrepancies remain between the distribution of solutions that it produces and the distribution reported in Mitchell 1993.
 
 ## Repository structure
 
@@ -25,7 +25,7 @@ Currently, work is focused on a faithful reproduction of Copycat, a model of ana
 
 ### Models
 
-* **Copycat** a reproduction of the original FARG model which solves analogies between strings, translated from the [original Lisp source](https://melaniemitchell.me/ExplorationsContent/how-to-get-copycat.html) and following the description in Mitchell 1993.
+* **Copycat** a Python re-implementation of the original FARG model for solving analogies between strings, based on the [original Lisp source](https://melaniemitchell.me/ExplorationsContent/how-to-get-copycat.html) and the description in Mitchell 1993.
 
 ## Installation
 

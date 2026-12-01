@@ -1,10 +1,10 @@
-.PHONY: reproduction reproduction-full unit tests
+.PHONY: replication replication-full unit tests
 
-reproduction:
-	uv run python -m pytest tests/reproduction --basic
+replication:
+	uv run python -m pytest tests/replication --basic
 
-reproduction-full:
-	uv run python -m pytest -s tests/reproduction --full
+replication-full:
+	uv run python -m pytest -s tests/replication --full
 
 unit:
 	uv run python -m pytest tests/unit

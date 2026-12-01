@@ -1,4 +1,4 @@
-"""Filesystem locations used by every Copycat reproduction stage."""
+"""Filesystem locations used by every Copycat replication stage."""
 
 from pathlib import Path
 
@@ -12,5 +12,4 @@ SNAGS_DATASETS = DATASETS / "snags"
 PAPER = ROOT / "papers" / "copycat-replication"
 FIGURES = PAPER / "figures"
 TABLES = PAPER / "tables"
-TEMPLATE_PATH = ORIGINAL_DATASETS / "original_copycat_results.template.json"
 GOLD_PATH = ORIGINAL_DATASETS / "original_copycat_results.json"

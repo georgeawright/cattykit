@@ -11,7 +11,7 @@ from .runner import run_experiment
 from .statistics import total_variation_distance, z_statistic
 
 
-def run_reproduction(
+def run_replication(
     model_name: str,
     gold_behaviour: dict[str, pd.DataFrame | list[dict[str, Any]]],
     iterations: int,
@@ -90,11 +90,11 @@ def run_reproduction(
     comparison = pd.DataFrame(rows)
     if output_file is not None:
         comparison.to_csv(output_file, index=False)
-    return comparison, reproduction_summary(comparison)
+    return comparison, replication_summary(comparison)
 
 
-def reproduction_summary(comparison: pd.DataFrame) -> dict[str, Any]:
-    """Summarize the generic error measures in a reproduction comparison.
+def replication_summary(comparison: pd.DataFrame) -> dict[str, Any]:
+    """Summarize the generic error measures in a replication comparison.
 
     Temperature errors are weighted by the reference answer frequency.  The
     maximum temperature metric is the maximum of the frequency-weighted mean

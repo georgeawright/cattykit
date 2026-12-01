@@ -32,8 +32,8 @@ def main(gold_path: Path = GOLD_PATH) -> None:
     result_paths = (
         (
             "two_decimal_quantization",
-            REPLICATION_DATASETS / "reproduction_raw_results.csv",
-            REPLICATION_DATASETS / "reproduction_copycat_results.json",
+            REPLICATION_DATASETS / "replication_raw_results.csv",
+            REPLICATION_DATASETS / "replication_copycat_results.json",
         ),
         (
             "full_precision",
@@ -56,8 +56,8 @@ def main(gold_path: Path = GOLD_PATH) -> None:
         if not summary_path.is_file():
             raise FileNotFoundError(f"Required summary results are missing: {summary_path}")
         raw_runs = runs_by_method[name]
-        reproduction = json.loads(summary_path.read_text(encoding="utf-8"))
-        comparison = comparison_table(reproduction, original)
+        replication = json.loads(summary_path.read_text(encoding="utf-8"))
+        comparison = comparison_table(replication, original)
         comparison.to_csv(
             QUANTIZATION_DATASETS / f"quantization_{name}_comparison.csv",
             index=False,

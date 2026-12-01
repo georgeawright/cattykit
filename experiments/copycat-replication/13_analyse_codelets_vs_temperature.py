@@ -14,7 +14,7 @@ import pandas as pd
 
 from copycat_replication.paths import REPLICATION_DATASETS
 
-RAW_RESULTS_PATH = REPLICATION_DATASETS / "reproduction_raw_results.csv"
+RAW_RESULTS_PATH = REPLICATION_DATASETS / "replication_raw_results.csv"
 OUTPUT_PATH = REPLICATION_DATASETS / "temperature_codelets_correlations.csv"
 MINIMUM_EXAMPLES = 100
 

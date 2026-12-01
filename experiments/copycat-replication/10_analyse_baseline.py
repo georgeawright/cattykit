@@ -13,8 +13,8 @@ from copycat_replication.table_helpers import (
     comparison_table,
 )
 
-RESULTS_PATH = REPLICATION_DATASETS / "reproduction_copycat_results.json"
-COMPARISON_CSV_PATH = REPLICATION_DATASETS / "reproduction_comparison.csv"
+RESULTS_PATH = REPLICATION_DATASETS / "replication_copycat_results.json"
+COMPARISON_CSV_PATH = REPLICATION_DATASETS / "replication_comparison.csv"
 MARKDOWN_PATH = TABLES / "baseline-comparison-statistics.md"
 
 

@@ -19,7 +19,7 @@ TEMPERATURE_MEAN_HALF_WIDTH = 0.005
 TEMPERATURE_STANDARD_ERROR_HALF_WIDTH = 0.0005
 CODELETS_MEAN_HALF_WIDTH = 0.5
 CODELETS_STANDARD_ERROR_HALF_WIDTH = 0.05
-REPRODUCTION_PATH = REPLICATION_DATASETS / "reproduction_copycat_results.json"
+REPLICATION_PATH = REPLICATION_DATASETS / "replication_copycat_results.json"
 INTERVAL_PATH = REPLICATION_DATASETS / "transcription_precision_intervals.csv"
 SUMMARY_PATH = REPLICATION_DATASETS / "transcription_precision_sensitivity.csv"
 
@@ -65,14 +65,14 @@ def _distance_to_interval(value: float, lower: float, upper: float) -> float:
 
 
 def _temperature_comparisons(
-    reproduction: dict[str, Any], original: dict[str, Any]
+    replication: dict[str, Any], original: dict[str, Any]
 ) -> list[Comparison]:
     original_cases = {case["problem"]: case for case in original["results"]}
     comparisons = []
-    for reproduced in reproduction["results"]:
-        published = original_cases[reproduced["problem"]]
+    for replicated in replication["results"]:
+        published = original_cases[replicated["problem"]]
         for solution, expected in published["solutions"].items():
-            observed = reproduced["solutions"].get(solution)
+            observed = replicated["solutions"].get(solution)
             if observed is None:
                 continue
             if not isfinite(
@@ -102,7 +102,7 @@ def _temperature_comparisons(
 
 
 def _codelets_comparisons(
-    reproduction: dict[str, Any], original: dict[str, Any]
+    replication: dict[str, Any], original: dict[str, Any]
 ) -> list[Comparison]:
     original_cases = {case["problem"]: case for case in original["results"]}
     return [
@@ -111,15 +111,15 @@ def _codelets_comparisons(
             problem_id=published["id"],
             problem=published["problem"],
             solution=None,
-            observed_mean=float(reproduced["codelets"]["mean"]),
-            observed_standard_error=float(reproduced["codelets"]["standard_error"]),
+            observed_mean=float(replicated["codelets"]["mean"]),
+            observed_standard_error=float(replicated["codelets"]["standard_error"]),
             published_mean=float(published["codelets"]["mean"]),
             published_standard_error=float(published["codelets"]["standard_error"]),
             mean_half_width=CODELETS_MEAN_HALF_WIDTH,
             standard_error_half_width=CODELETS_STANDARD_ERROR_HALF_WIDTH,
         )
-        for reproduced in reproduction["results"]
-        for published in [original_cases[reproduced["problem"]]]
+        for replicated in replication["results"]
+        for published in [original_cases[replicated["problem"]]]
     ]
 
 
@@ -252,22 +252,22 @@ def sensitivity_summary(
 
 
 def main(
-    reproduction_path: Path = REPRODUCTION_PATH,
+    replication_path: Path = REPLICATION_PATH,
     gold_path: Path = GOLD_PATH,
     resamples: int = DEFAULT_RESAMPLES,
     seed: int = DEFAULT_SEED,
 ) -> None:
     """Write interval and aggregate transcription-precision sensitivity CSVs."""
     for path, description in (
-        (reproduction_path, "reproduction"),
+        (replication_path, "replication"),
         (gold_path, "original result"),
     ):
         if not path.is_file():
             raise FileNotFoundError(f"Missing {description} data: {path}")
-    reproduction = json.loads(reproduction_path.read_text(encoding="utf-8"))
+    replication = json.loads(replication_path.read_text(encoding="utf-8"))
     original = json.loads(gold_path.read_text(encoding="utf-8"))
-    comparisons = _temperature_comparisons(reproduction, original)
-    comparisons.extend(_codelets_comparisons(reproduction, original))
+    comparisons = _temperature_comparisons(replication, original)
+    comparisons.extend(_codelets_comparisons(replication, original))
     intervals = interval_table(comparisons)
     summary = sensitivity_summary(comparisons, resamples, seed)
     REPLICATION_DATASETS.mkdir(parents=True, exist_ok=True)
@@ -277,7 +277,7 @@ def main(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reproduction-path", type=Path, default=REPRODUCTION_PATH)
+    parser.add_argument("--replication-path", type=Path, default=REPLICATION_PATH)
     parser.add_argument("--gold-path", type=Path, default=GOLD_PATH)
     parser.add_argument("--resamples", type=int, default=DEFAULT_RESAMPLES)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)

@@ -1,10 +1,6 @@
 # \[Re\] Copycat: a Replication of the Classic Model of Analogy-Making
 George Alexander Wright
-2026-11-24
-
-\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
-
-\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+2026-12-01
 
 # Introduction
 
@@ -14,7 +10,9 @@ transformed to *abd*, what is *ijk* transformed to?” (Mitchell 1993).
 The primary target for replication is the experimental evaluation
 reported in Chapters 4 and 5 of Mitchell (Mitchell 1993), comprising
 1,000 runs on each of a fixed benchmark of five target problems and 24
-variants problems.
+variant problems. The overall architecture of Copycat and a summary of
+these experiments is also described by Mitchell and Hofstadter
+(Hofstadter and Mitchell 1995).
 
 Copycat is based on research by Douglas Hofstadter and the Fluid
 Analogies Research Group (FARG) into the flexible use of concepts by
@@ -636,11 +634,20 @@ Alphabet.” In *Fluid Concepts and Creative Analogies*. Basic Books.
 
 </div>
 
+<div id="ref-HofstadterMitchell1995" class="csl-entry">
+
+Hofstadter, Douglas, and Melanie Mitchell. 1995. “The Copycat Project: A
+Model of Mental Fluidity and Analogy-Making.” In *Fluid Concepts and
+Creative Analogies*. Basic Books.
+<https://melaniemitchell.me/PapersContent/HofstadterMitchellCopycat1995.pdf>.
+
+</div>
+
 <div id="ref-Linhares2014" class="csl-entry">
 
 Linhares, Alexandre. 2014. “The Emergence of Choice: Decision-Making and
 Strategic Thinking Through Analogies.” *Information Sciences* 259:
-36–56.
+36–56. <https://doi.org/10.1016/j.ins.2013.08.006>.
 
 </div>
 
@@ -656,6 +663,7 @@ Sequence Perception.” PhD thesis, Indiana University.
 Marshall, James B. 1999. “Metacat: A Self-Watching Cognitive
 Architecture for Analogy-Making and High-Level Perception.” PhD thesis,
 Indiana University.
+<https://science.slc.edu/jmarshall/metacat/dissertation.pdf>.
 
 </div>
 
@@ -670,6 +678,7 @@ Model*. The MIT Press.
 
 Nichols, Eric Paul. 2012. “Musicat: A Computer Model of Musical
 Listening and Analogy-Making.” PhD thesis, Indiana University.
+<https://ericpnichols.com/musicat/>.
 
 </div>
 
@@ -679,6 +688,7 @@ Wang, Pei, and Kristinn R. Thórisson. 2025. “Concept-Centered Knowledge
 Representation: A ‘Middle-Out’ Approach Fusing the Symbolic-Subsymbolic
 Divide.” In *Situated Self-Guided Learning*, edited by Paul Robertson
 and Olivier Georgeon. Springer Nature Switzerland.
+<https://doi.org/10.1007/978-3-031-96325-4_2>.
 
 </div>
 
@@ -687,6 +697,7 @@ and Olivier Georgeon. Springer Nature Switzerland.
 Wright, George Alexander. 2026. “A Treasure Map to Metacognition.” In
 *Artificial General Intelligence*, edited by Matthew Iklé, Anton
 Kolonin, and Michael Bennett. Springer Nature Switzerland.
+<https://doi.org/10.1007/978-3-032-00800-8_29>.
 
 </div>
 
@@ -712,13 +723,13 @@ Kolonin, and Michael Bennett. Springer Nature Switzerland.
 
 [^10]: The experiment scripts, locked software environment, raw results,
     and generated summaries are provided at
-    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.0/experiments/copycat-replication>
+    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/experiments/copycat-replication>
     and
-    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.0/datasets/copycat-replication>.
+    <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/datasets/copycat-replication>.
 
 [^11]: A full comparison of behaviour with the fixed vs faithful
     coderack removal method can be found here:
-    <https://github.com/georgeawright/cattykit/blob/main/papers/copycat-replication/tables/coderack-removal-method-comparison.md>.
+    <https://github.com/georgeawright/cattykit/blob/copycat-replication-v0.1.1/papers/copycat-replication/tables/coderack-removal-method-comparison.md>.
 
 [^12]: Seven *snaggable* problems only saw snags in 1% or fewer runs so
     cannot be used to reliably predict the degree of association between

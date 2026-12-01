@@ -30,7 +30,7 @@ def main(gold_path: Path = GOLD_PATH) -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
     original = json.loads(gold_path.read_text(encoding="utf-8"))
     baseline_runs = pd.read_csv(
-        REPLICATION_DATASETS / "reproduction_raw_results.csv"
+        REPLICATION_DATASETS / "replication_raw_results.csv"
     )
     snaggable_problems = set(
         baseline_runs.loc[baseline_runs["snag_count"] > 0, "problem"]
@@ -38,8 +38,8 @@ def main(gold_path: Path = GOLD_PATH) -> None:
     result_paths = (
         (
             "fixed_weighted_removal",
-            REPLICATION_DATASETS / "reproduction_raw_results.csv",
-            REPLICATION_DATASETS / "reproduction_copycat_results.json",
+            REPLICATION_DATASETS / "replication_raw_results.csv",
+            REPLICATION_DATASETS / "replication_copycat_results.json",
         ),
         (
             "faithful_original_removal",
@@ -56,8 +56,8 @@ def main(gold_path: Path = GOLD_PATH) -> None:
         raw_runs = pd.read_csv(raw_path)
         if not summary_path.is_file():
             raise FileNotFoundError(f"Required summary results are missing: {summary_path}")
-        reproduction = json.loads(summary_path.read_text(encoding="utf-8"))
-        comparison = comparison_table(reproduction, original)
+        replication = json.loads(summary_path.read_text(encoding="utf-8"))
+        comparison = comparison_table(replication, original)
         comparison.to_csv(
             CODERACK_REMOVAL_DATASETS / f"coderack_removal_{name}_comparison.csv",
             index=False,

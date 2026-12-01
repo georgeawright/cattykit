@@ -1,13 +1,10 @@
 ---
 title: "[Re] Copycat: a Replication of the Classic Model of Analogy-Making"
 author: "George Alexander Wright"
-date: "24 November 2026"
+date: "1 December 2026"
 abstract: |
   Copycat is a stochastic computer model of analogy-making developed by Mitchell [@Mitchell1993]. It solves analogies on strings via a large number of _codelets_ operating in a shared workspace and uses a temperature score to rate workspace quality and modulate its own degree of randomness. Copycat became influential within certain branches of cognitive science and artificial intelligence, but further study of it has been constrained by the difficulty of running its original Lisp implementation on contemporary computers. This paper presents a replication study of Mitchell's [@Mitchell1993] published experiments on Copycat involving 1,000 runs on each of a set of 29 analogy problems. The study uses a Python re-implementation of Copycat. The re-implementation's overall answer distributions, mean final temperature scores per answer, and mean run length per problem are close to the originally reported values (the mean empirical overlap in answer distributions is 98.3%; mean absolute error in temperature scores weighted by answer frequency is 0.005; and mean relative error in codelets run is 0.030). An accurate re-implementation permits further analysis of the model including: a statistical analysis of the effects of increasing the precision of the temperature score and other internal numerical values; and an analysis of the handling of so-called _snags_. The re-implementation also provides a basis for further study and extension of Copycat and related architectures.
 number-sections: true
-header-includes:
-  - '\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}'
-  - '\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}'
 bibliography: ../references.bib
 filters:
   - quarto
@@ -16,17 +13,21 @@ bibtex:
   type: misc
   key: wright2026copycat-replication
   fields:
-    url: "https://github.com/georgeawright/cattykit/tree/main/papers/copycat-replication"
+    url: "https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/papers/copycat-replication"
     year: "2026"
 format:
   gfm: default
-  latex: default
+  latex:
+    include-in-header:
+      - text: |
+          \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+          \DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
 ---
 
 # Introduction
 
 This paper describes a replication study of Copycat, a computer model of analogy-making that solves string analogies of the form "if _abc_ is transformed to _abd_, what is _ijk_ transformed to?" [@Mitchell1993].
-The primary target for replication is the experimental evaluation reported in Chapters 4 and 5 of Mitchell [@Mitchell1993], comprising 1,000 runs on each of a fixed benchmark of five target problems and 24 variants problems.
+The primary target for replication is the experimental evaluation reported in Chapters 4 and 5 of Mitchell [@Mitchell1993], comprising 1,000 runs on each of a fixed benchmark of five target problems and 24 variant problems. The overall architecture of Copycat and a summary of these experiments is also described by Mitchell and Hofstadter [@HofstadterMitchell1995].
 
 Copycat is based on research by Douglas Hofstadter and the Fluid Analogies Research Group (FARG) into the flexible use of concepts by humans when they perceive and think about the world [@Hofstadter1995]. Copycat and related models represent an approach to artificial intelligence at the intersection of symbolic and statistical approaches and fit into a _middle-out_ approach to AI advocated for by Wang and Thórisson [@WangThorisson2025].
 
@@ -272,6 +273,6 @@ This Copycat replication study is situated in a broader program of research aime
 [^paradex]: <https://github.com/fargonauts/paradex>
 [^pyseqsee]: <https://github.com/amahabal/PySeqsee>
 [^cattykit]: <https://github.com/georgeawright/cattykit>
-[^replication-artifacts]: The experiment scripts, locked software environment, raw results, and generated summaries are provided at <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.0/experiments/copycat-replication> and <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.0/datasets/copycat-replication>.
-[^coderack-bug]: A full comparison of behaviour with the fixed vs faithful coderack removal method can be found here: <https://github.com/georgeawright/cattykit/blob/main/papers/copycat-replication/tables/coderack-removal-method-comparison.md>.
+[^replication-artifacts]: The experiment scripts, locked software environment, raw results, and generated summaries are provided at <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/experiments/copycat-replication> and <https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/datasets/copycat-replication>.
+[^coderack-bug]: A full comparison of behaviour with the fixed vs faithful coderack removal method can be found here: <https://github.com/georgeawright/cattykit/blob/copycat-replication-v0.1.1/papers/copycat-replication/tables/coderack-removal-method-comparison.md>.
 [^infrequently-snagging-problems]: Seven _snaggable_ problems only saw snags in 1% or fewer runs so cannot be used to reliably predict the degree of association between snags and run lengths.

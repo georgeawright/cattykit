@@ -16,9 +16,9 @@ from .paths import FIGURES, GOLD_PATH, REPLICATION_DATASETS
 def save_comparison_figures() -> None:
     """Plot benchmark comparisons from saved results and seeded simulations."""
     original = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
-    comparison = pd.read_csv(REPLICATION_DATASETS / "reproduction_comparison.csv")
+    comparison = pd.read_csv(REPLICATION_DATASETS / "replication_comparison.csv")
     reference = pd.read_csv(
-        REPLICATION_DATASETS / "reproduction_tv_monte_carlo_baseline.csv"
+        REPLICATION_DATASETS / "replication_tv_monte_carlo_baseline.csv"
     )
     cases = original["results"]
     comparison = comparison.set_index("problem").loc[[c["problem"] for c in cases]]
