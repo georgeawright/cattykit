@@ -1,5 +1,6 @@
 # A Treasure Map to Metacognition
 George Alexander Wright
+2025-04-12
 
 This is a preprint of the following work: George Alexander Wright, *A
 Treasure Map to Metacognition*, in *Artificial General Intelligence*,
