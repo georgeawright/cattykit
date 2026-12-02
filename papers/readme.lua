@@ -56,7 +56,7 @@ function Pandoc(document)
   document.meta.date = nil
   document.meta.abstract = nil
   document.meta.bibliography = nil
-  document.blocks = {
+  local blocks = {
     pandoc.Header(1, title),
     pandoc.Para(author),
     pandoc.Header(2, "Abstract"),
@@ -64,5 +64,12 @@ function Pandoc(document)
     pandoc.Header(2, "Cite this paper"),
     pandoc.CodeBlock(citation, pandoc.Attr("", { "bibtex" }, {})),
   }
+  local notice = document.meta["manuscript-notice"]
+  if notice then
+    for index, block in ipairs(notice) do
+      table.insert(blocks, index + 2, block)
+    end
+  end
+  document.blocks = blocks
   return document
 end
