@@ -16,17 +16,6 @@ This project is in a state of active development and its APIs may change.
 
 Currently, work is focused on a faithful re-implementation of Copycat, a model of analogy making on string problems. The version of Copycat in this repository runs end-to-end, but some discrepancies remain between the distribution of solutions that it produces and the distribution reported in Mitchell 1993.
 
-## Repository structure
-
-### Packages
-
-* **Cattykit** a general purpose library for developing and testing models
-* **Cattycam** a web-app based tool for viewing the internal structures and processes in Cattykit models and debugging models in development
-
-### Models
-
-* **Copycat** a Python re-implementation of the original FARG model for solving analogies between strings, based on the [original Lisp source](https://melaniemitchell.me/ExplorationsContent/how-to-get-copycat.html) and the description in Mitchell 1993.
-
 ## Installation
 
 You can install Cattykit and Cattycam from PyPI:
@@ -111,6 +100,27 @@ The top of the run page shows a summary of run over time, including the changing
 Below this are the coderack, workspace, and slipnet at the time that the program finished. There is also a codelet history showing the codelets that ran up to that point in reverse chronological order.
 
 Use the time slider to view the program at a different point in time and the play buttons above the time slider to see a slow motion playback of the program.
+
+## Repository structure
+
+### Packages
+
+* **Cattykit** a general purpose library for developing and testing models
+* **Cattycam** a web-app based tool for viewing the internal structures and processes in Cattykit models and debugging models in development
+
+### Models
+
+* **Copycat** a Python re-implementation of the original FARG model for solving analogies between strings, based on the [original Lisp source](https://melaniemitchell.me/ExplorationsContent/how-to-get-copycat.html) and the description in Mitchell 1993.
+
+### Experiments, datasets, and papers
+
+* **A Treasure Map to Metacognition** A position paper describing the original motivation for this research project. Presented at AGI 2025.
+  * [Preprint](papers/a-treasure-map-to-metacognition/)
+  * [Published paper](https://doi.org/10.1007/978-3-032-00800-8_29)
+* **\[Re\] Copycat: a Replication of the Classic Model of Analogy-Making** A replication study of Melanie Mitchell’s published experiments on 29 string analogy problems using this repository's Copycat re-implementation. This has been submitted to ReScience C.
+  * [Preprint](papers/copycat-replication/)
+  * [Experiment code](experiments/copycat-replication/)
+  * [Datasets](datasets/copycat-replication/)
 
 ## References
 
