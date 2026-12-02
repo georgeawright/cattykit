@@ -6,7 +6,7 @@ as part of the development of the software in this repository.
 ## Contents
 
 - [A Treasure Map to Metacognition](a-treasure-map-to-metacognition/)
-- [Reproducing Copycat: a Python Re-implementation of a Classic Model of Analogy-Making](copycat-replication/)
+- [\[Re\] Copycat: a Replication of the Classic Model of Analogy-Making](copycat-replication/)
 
 ## Shared bibliography
 
