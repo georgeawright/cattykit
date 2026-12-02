@@ -115,10 +115,11 @@ Use the time slider to view the program at a different point in time and the pla
 ### Experiments, datasets, and papers
 
 * **A Treasure Map to Metacognition** A position paper describing the original motivation for this research project. Presented at AGI 2025.
-  * [Paper](papers/a-treasure-map-to-metacognition/)
+  * [Preprint](papers/a-treasure-map-to-metacognition/)
+  * [Published paper](https://doi.org/10.1007/978-3-032-00800-8_29)
 * **\[Re\] Copycat: a Replication of the Classic Model of Analogy-Making** A replication study of Melanie Mitchell’s published experiments on 29 string analogy problems using this repository's Copycat re-implementation. This has been submitted to ReScience C.
-  * [Paper](papers/copycat-replication/)
-  * [Experiments](experiments/copycat-replication/)
+  * [Preprint](papers/copycat-replication/)
+  * [Experiment code](experiments/copycat-replication/)
   * [Datasets](datasets/copycat-replication/)
 
 ## References
