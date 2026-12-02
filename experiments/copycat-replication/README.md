@@ -5,15 +5,9 @@ and figures. The scripts read and write data in
 [datasets/copycat-replication](../../datasets/copycat-replication/) and save tables and figures
 in [papers/copycat-replication](../../papers/copycat-replication/).
 
-The experiments pin Cattykit 0.1.4 from PyPI and the Copycat 0.1.2 wheel
-from its GitHub release. The lockfile records the complete dependency resolution;
-use `uv sync --locked` to install it. Local changes to the model and library
-do not affect experiment runs. Record the experiment repository revision as well.
-
-The baseline and coderack-removal runs use Copycat's default two-decimal
-precision policy. The unquantized runs explicitly select `FullPrecision()`.
-Changing these settings requires rerunning the affected experiments and their
-downstream analyses before interpreting existing datasets, tables, or figures.
+The experiments require Cattykit 0.1.4 from PyPI and the Copycat 0.1.2 wheel
+from its GitHub release, installable with `uv sync --locked`.
+Local changes to the model and library do not affect experiment runs.
 
 ## Running the scripts
 
