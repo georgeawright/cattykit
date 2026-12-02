@@ -2,8 +2,8 @@
   "schema_version": 1,
   "data_source": "Cattykit Copycat experiment runs",
   "basic_problems": [
-    "abc -> abd ==> iijjkk -> ?",
     "abc -> abd ==> ijk -> ?",
+    "abc -> abd ==> iijjkk -> ?",
     "abc -> abd ==> kji -> ?",
     "abc -> abd ==> mrrjjj -> ?",
     "abc -> abd ==> xyz -> ?"
